@@ -2,7 +2,6 @@
 {
     public partial class MainPage : ContentPage
     {
-        int count = 0;
 
         public MainPage()
         {
@@ -92,12 +91,7 @@
                 }
 
             }
-            DisplayAlert("Your calculated BMI results are:", "Gender: " + choice +
-                        "\nBMI: " + BMI.ToString() +
-                        "\nHealth Status: " + healthStatus +
-                        "\nRecommendations: \n" + recs
-                        , "Ok");
-
+            Navigation.PushAsync(new DataPage(BMI, healthStatus, recs));
         }
     }
 
